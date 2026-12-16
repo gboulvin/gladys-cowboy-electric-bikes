@@ -18,6 +18,8 @@ Open the **Configuration** tab and fill in:
 
 Save: the integration signs in and shows its connection status. The password is only used to sign in to Cowboy and is never written to the logs.
 
+The **Test the connection** button signs in with the saved account and reports whether the bike was found.
+
 ## Devices
 
 Go to the **Discovery** tab: the bike appears as one device, with:

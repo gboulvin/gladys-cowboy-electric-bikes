@@ -18,6 +18,8 @@ Abra la pestaña **Configuración** e introduzca:
 
 Guarde: la integración inicia sesión y muestra su estado de conexión. La contraseña solo sirve para iniciar sesión en Cowboy y nunca se escribe en los registros.
 
+El botón **Probar la conexión** inicia sesión con la cuenta guardada e indica si se encontró la bicicleta.
+
 ## Dispositivos
 
 En la pestaña **Descubrimiento** aparece la bici como un dispositivo, con:

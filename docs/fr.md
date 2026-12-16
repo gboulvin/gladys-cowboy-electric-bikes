@@ -18,6 +18,8 @@ Ouvrez l'onglet **Configuration** et renseignez :
 
 Enregistrez : l'intégration se connecte et affiche son état. Le mot de passe sert uniquement à se connecter à Cowboy et n'est jamais écrit dans les logs.
 
+Le bouton **Tester la connexion** se connecte avec le compte enregistré et indique si le vélo a été trouvé.
+
 ## Appareils
 
 Allez dans l'onglet **Découverte** : le vélo apparaît comme un appareil, avec :

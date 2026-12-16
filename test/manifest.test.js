@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { SCENE_TRIGGER_KEYS } from '../src/devices/index.js';
+import { ACTIONS } from '../src/actions.js';
 import { SCENE_ACTIONS } from '../src/scenes.js';
 import { WIDGETS } from '../src/widgets.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
@@ -54,8 +55,15 @@ function isAtLeast(version, required) {
   return true;
 }
 
-test('the manifest declares no config action: the connection status reports errors', () => {
-  assert.deepEqual(manifest.actions ?? [], []);
+test('every actions key has an onAction handler, and vice versa', () => {
+  const declared = keysOf(manifest.actions);
+  assert.ok(declared.length >= 1, 'the store requires at least one action');
+  for (const key of declared) {
+    assert.equal(typeof ACTIONS[key], 'function', `action "${key}" has no handler`);
+  }
+  for (const key of Object.keys(ACTIONS)) {
+    assert.ok(declared.includes(key), `handler "${key}" is not declared in actions`);
+  }
 });
 
 test('declaring catalog categories requires Gladys >= 4.86.0', () => {
