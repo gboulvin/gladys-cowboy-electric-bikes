@@ -3,177 +3,296 @@
   "type": "device",
   "name": "Cowboy (electric bikes)",
   "description": {
-    "en": "Battery, location and trips of Cowboy bikes",
-    "fr": "Intégration Cowboy (electric bikes) pour Gladys Assistant.",
-    "de": "Cowboy (electric bikes)-Integration für Gladys Assistant.",
-    "es": "Integración de Cowboy (electric bikes) para Gladys Assistant."
+    "en": "Battery, range, location and trips of your Cowboy e-bike",
+    "fr": "Batterie, autonomie, position et trajets de votre vélo Cowboy",
+    "de": "Akku, Reichweite, Standort und Fahrten Ihres Cowboy E-Bikes",
+    "es": "Batería, autonomía, ubicación y viajes de su bici eléctrica Cowboy"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-cowboy-electric-bikes:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-cowboy-electric-bikes/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Cowboy account",
+        "fr": "Compte Cowboy",
+        "de": "Cowboy-Konto",
+        "es": "Cuenta Cowboy"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the account of the Cowboy app. One account per bike: add the integration with the account of the bike you want to follow. Data comes from the Cowboy cloud.",
+        "fr": "Connectez-vous avec le compte de l'application Cowboy. Un compte par vélo : utilisez celui du vélo à suivre. Les données viennent du cloud Cowboy.",
+        "de": "Melden Sie sich mit dem Konto der Cowboy-App an. Ein Konto pro Fahrrad: verwenden Sie das Konto des gewünschten Fahrrads. Die Daten stammen aus der Cowboy-Cloud.",
+        "es": "Inicie sesión con la cuenta de la app Cowboy. Una cuenta por bici: use la de la bici que quiere seguir. Los datos vienen de la nube de Cowboy."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/elsbrock/cowboy-ha",
+          "label": {
+            "en": "Home Assistant integration",
+            "fr": "Intégration Home Assistant",
+            "de": "Home-Assistant-Integration",
+            "es": "Integración de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Email of your Cowboy account.",
+        "fr": "E-mail de votre compte Cowboy.",
+        "de": "E-Mail Ihres Cowboy-Kontos.",
+        "es": "Correo de su cuenta Cowboy."
+      },
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Password of your Cowboy account.",
+        "fr": "Mot de passe de votre compte Cowboy.",
+        "de": "Passwort Ihres Cowboy-Kontos.",
+        "es": "Contraseña de su cuenta Cowboy."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Cowboy cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud Cowboy, en secondes (une minute minimum).",
+        "de": "Wie oft die Cowboy-Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube Cowboy, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
       "min": 60,
       "max": 3600
-    }
-  ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
     },
     {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "low_battery_threshold",
+      "type": "number",
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle für niedrigen Akku (%)",
+        "es": "Umbral de batería baja (%)"
+      },
+      "description": {
+        "en": "Battery level under which the \"Battery low\" scene trigger fires.",
+        "fr": "Niveau de batterie sous lequel se déclenche « Batterie faible ».",
+        "de": "Akkustand, unter dem der Auslöser „Akku niedrig“ ausgelöst wird.",
+        "es": "Nivel de batería bajo el cual se activa «Batería baja»."
+      },
+      "required": false,
+      "default": 20,
+      "min": 1,
+      "max": 99
     }
   ],
+  "actions": [],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "battery_low",
+      "label": {
+        "en": "Battery low",
+        "fr": "Batterie faible",
+        "de": "Akku niedrig",
+        "es": "Batería baja"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The battery of the bike dropped under the configured threshold.",
+        "fr": "La batterie du vélo est passée sous le seuil configuré.",
+        "de": "Der Akku des Fahrrads ist unter die konfigurierte Schwelle gefallen.",
+        "es": "La batería de la bici bajó del umbral configurado."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Bike",
+            "fr": "Vélo",
+            "de": "Fahrrad",
+            "es": "Bici"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "trip_finished",
+      "label": {
+        "en": "Trip finished",
+        "fr": "Trajet terminé",
+        "de": "Fahrt beendet",
+        "es": "Viaje terminado"
+      },
+      "description": {
+        "en": "A new trip was recorded by Cowboy.",
+        "fr": "Un nouveau trajet a été enregistré par Cowboy.",
+        "de": "Cowboy hat eine neue Fahrt aufgezeichnet.",
+        "es": "Cowboy registró un nuevo viaje."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Bike",
+            "fr": "Vélo",
+            "de": "Fahrrad",
+            "es": "Bici"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "distance",
+          "type": "number",
+          "label": {
+            "en": "Distance (km)",
+            "fr": "Distance (km)",
+            "de": "Strecke (km)",
+            "es": "Distancia (km)"
+          }
+        },
+        {
+          "key": "duration",
+          "type": "number",
+          "label": {
+            "en": "Duration (s)",
+            "fr": "Durée (s)",
+            "de": "Dauer (s)",
+            "es": "Duración (s)"
+          }
+        },
+        {
+          "key": "title",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Title",
+            "fr": "Titre",
+            "de": "Titel",
+            "es": "Título"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_bike",
+      "label": {
+        "en": "Refresh the bike data",
+        "fr": "Actualiser les données du vélo",
+        "de": "Fahrraddaten aktualisieren",
+        "es": "Actualizar los datos de la bici"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the Cowboy cloud now and return the battery and range.",
+        "fr": "Lit le cloud Cowboy maintenant et renvoie batterie et autonomie.",
+        "de": "Liest die Cowboy-Cloud sofort und liefert Akku und Reichweite.",
+        "es": "Lee la nube Cowboy ahora y devuelve batería y autonomía."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Akku (%)",
+            "es": "Batería (%)"
+          }
+        },
+        {
+          "key": "range",
+          "type": "number",
+          "label": {
+            "en": "Range (km)",
+            "fr": "Autonomie (km)",
+            "de": "Reichweite (km)",
+            "es": "Autonomía (km)"
+          }
+        },
+        {
+          "key": "distance_today",
+          "type": "number",
+          "label": {
+            "en": "Distance today (km)",
+            "fr": "Distance du jour (km)",
+            "de": "Heute gefahren (km)",
+            "es": "Distancia de hoy (km)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "bike_status",
+      "label": {
+        "en": "Cowboy bike",
+        "fr": "Vélo Cowboy",
+        "de": "Cowboy-Fahrrad",
+        "es": "Bici Cowboy"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Battery, range, last trip and position of the bike, with a refresh button.",
+        "fr": "Batterie, autonomie, dernier trajet et position du vélo, avec un bouton d'actualisation.",
+        "de": "Akku, Reichweite, letzte Fahrt und Standort des Fahrrads mit Aktualisieren-Taste.",
+        "es": "Batería, autonomía, último viaje y posición de la bici, con botón de actualizar."
       },
       "icon": "activity",
-      "action_timeout_seconds": 15
+      "action_timeout_seconds": 30
     }
   ]
 }

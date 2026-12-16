@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14161a"/>
+      <stop offset="1" stop-color="#2a2f38"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <rect x="0" y="440" width="800" height="94" fill="#0f1114"/>
+  <line x1="0" y1="440" x2="800" y2="440" stroke="#f2c94c" stroke-width="3"/>
+  <!-- bike -->
+  <g fill="none" stroke="#f5f5f0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(150 70)">
+    <circle cx="110" cy="260" r="75"/>
+    <circle cx="410" cy="260" r="75"/>
+    <path d="M110 260 L220 130 L350 130 L410 260"/>
+    <path d="M220 130 L270 260 L110 260"/>
+    <path d="M270 260 L350 130"/>
+    <path d="M350 130 L335 95 M310 95 L365 95"/>
+    <path d="M210 108 L240 108"/>
+  </g>
+  <!-- battery bolt -->
+  <g transform="translate(560 72)">
+    <rect x="0" y="0" width="150" height="76" rx="14" fill="none" stroke="#f2c94c" stroke-width="8"/>
+    <rect x="150" y="22" width="12" height="32" rx="4" fill="#f2c94c"/>
+    <path d="M78 10 L52 42 L72 42 L66 66 L100 30 L80 30 Z" fill="#f2c94c"/>
+  </g>
+  <text x="400" y="488" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="58" font-weight="700" fill="#f5f5f0">COWBOY</text>
+  <text x="400" y="520" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#f2c94c">electric bikes</text>
+</svg>

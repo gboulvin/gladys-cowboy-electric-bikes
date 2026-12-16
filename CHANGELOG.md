@@ -13,5 +13,12 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Cowboy (electric bikes) integration, created from the Gladys JavaScript template.
+- Cowboy cloud client (sign-in with the Cowboy account, automatic re-sign-in) and one bike device: battery, remaining range, battery health, total distance, total riding time and last trip.
+- Scene triggers `battery_low` and `trip_finished`, scene action `refresh_bike`, and the `bike_status` dashboard widget.
+- Descriptions and texts in English, French, German and Spanish.
+
+### Removed
+
+- The template demo code (demo devices, weather provider, demo scene entries and widget).
 
 [Unreleased]: https://github.com/gboulvin/gladys-cowboy-electric-bikes/commits/main

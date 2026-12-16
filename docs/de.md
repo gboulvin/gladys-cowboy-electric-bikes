@@ -1,6 +1,6 @@
 # Cowboy (electric bikes)
 
-Cowboy (electric bikes)-Integration für Gladys Assistant.
+Akku, Reichweite, Standort und Fahrten Ihres Cowboy E-Bikes, gelesen aus der Cowboy-Cloud (derselbe Dienst wie die Cowboy-App).
 
 ## Installation
 
@@ -10,12 +10,34 @@ Cowboy (electric bikes)-Integration für Gladys Assistant.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffnen Sie den Tab **Konfiguration** und tragen Sie ein:
 
-## Verwendung
+- **E-Mail** und **Passwort** Ihres Cowboy-Kontos. Ein Konto pro Fahrrad: Für ein weiteres Fahrrad verwenden Sie dessen Konto.
+- **Aktualisierungsintervall**: wie oft die Cowboy-Cloud gelesen wird (mindestens 60 s, standardmäßig 300 s).
+- **Schwelle für niedrigen Akku**: Stand (%), unter dem der Auslöser „Akku niedrig“ ausgelöst wird (standardmäßig 20).
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Speichern Sie: Die Integration meldet sich an und zeigt ihren Verbindungsstatus. Das Passwort dient nur zur Anmeldung bei Cowboy und wird nie in die Logs geschrieben.
+
+## Geräte
+
+Im Tab **Erkennung** erscheint das Fahrrad als ein Gerät mit:
+
+- Akku (%), geschätzter Restreichweite (km) und Akkuzustand (%);
+- Gesamtstrecke (km) und gesamter Fahrzeit (s);
+- letzter Fahrt (Titel, Strecke, Dauer).
+
+Standort und letzte Meldung des Fahrrads werden im Dashboard-Widget angezeigt.
+
+## Szenen und Dashboards
+
+- **Auslöser**: _Akku niedrig_ (der Stand ist unter die Schwelle gefallen, nur einmal, bis er wieder darüber liegt) und _Fahrt beendet_ (eine neue Fahrt wurde aufgezeichnet: Strecke, Dauer und Titel stehen als Variablen bereit).
+- **Aktion**: _Fahrraddaten aktualisieren_ liest die Cloud sofort und liefert Akku, Reichweite und die heutige Strecke.
+- **Widget** _Cowboy-Fahrrad_: Akku und Reichweite live, letzte Fahrt, heutige Strecke, Standort und eine Aktualisieren-Taste.
+
+## Hinweise
+
+Die Cowboy-API ist nicht offiziell: Sie kann sich ohne Vorankündigung ändern. Der Dienst funktioniert weltweit.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-cowboy-electric-bikes/issues).
+Eine Frage oder ein Problem? Fragen Sie im [Gladys-Community-Forum](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-cowboy-electric-bikes/issues).
