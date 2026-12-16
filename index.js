@@ -8,6 +8,7 @@
 // -----------------------------------------------------------------------------
 
 import { GladysIntegration, logger } from '@gladysassistant/integration-sdk';
+import { ACTIONS } from './src/actions.js';
 import { normalizeConfig } from './src/config.js';
 import { createBikeService } from './src/devices/index.js';
 import { tr } from './src/i18n.js';
@@ -70,6 +71,11 @@ gladys.onPoll(async (device) => {
   }
   refreshWidgets(gladys);
 });
+
+// --- Configuration actions (manifest `actions`) -------------------------------
+for (const [actionKey, handler] of Object.entries(ACTIONS)) {
+  gladys.onAction(actionKey, () => handler(gladys, { service, config }));
+}
 
 // --- Scene actions -----------------------------------------------------------
 for (const [actionKey, handler] of Object.entries(SCENE_ACTIONS)) {

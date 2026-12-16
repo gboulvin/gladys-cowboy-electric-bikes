@@ -123,7 +123,24 @@
       "max": 99
     }
   ],
-  "actions": [],
+  "actions": [
+    {
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Signs in to Cowboy with the saved account and reads the bike.",
+        "fr": "Se connecte à Cowboy avec le compte enregistré et lit le vélo.",
+        "de": "Meldet sich mit dem gespeicherten Konto bei Cowboy an und liest das Fahrrad.",
+        "es": "Inicia sesión en Cowboy con la cuenta guardada y lee la bicicleta."
+      },
+      "timeout_seconds": 30
+    }
+  ],
   "scene_triggers": [
     {
       "key": "battery_low",

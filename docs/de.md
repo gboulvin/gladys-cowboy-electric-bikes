@@ -18,6 +18,8 @@ Akku, Reichweite, Standort und Fahrten Ihres Cowboy E-Bikes, gelesen aus der Cow
 
 Speichern Sie: Die Integration meldet sich an und zeigt ihren Verbindungsstatus. Das Passwort dient nur zur Anmeldung bei Cowboy und wird nie in die Logs geschrieben.
 
+Die Schaltfläche **Verbindung testen** meldet sich mit dem gespeicherten Konto an und zeigt, ob das Fahrrad gefunden wurde.
+
 ## Geräte
 
 Im Tab **Erkennung** erscheint das Fahrrad als ein Gerät mit:
